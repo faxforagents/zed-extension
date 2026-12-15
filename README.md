@@ -22,7 +22,7 @@
 <p align="center">
   <a href="https://github.com/faxforagents/zed-extension/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/faxforagents/zed-extension/ci.yml?branch=main&label=ci" alt="CI"></a>
   <a href="https://github.com/faxforagents/zed-extension/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-MIT-1f6feb" alt="MIT licence"></a>
-  <a href="https://faxforagents.com/mcp/"><img src="https://img.shields.io/badge/MCP-17%20tools-6b4fbb" alt="MCP"></a>
+  <a href="https://faxforagents.com/mcp/"><img src="https://img.shields.io/badge/MCP-18%20tools-6b4fbb" alt="MCP"></a>
 </p>
 
 Fax for Agents is a fax API, a hosted MCP server and SDKs built so AI agents can send and receive
@@ -80,8 +80,9 @@ every other tool answers `ok=false, error_code=invalid_token` with the way to ge
 | `quote_fax` | The exact price of one document to one destination, with the policy verdict | `fax:quote` |
 | `send_approved_fax` | Queue a quoted fax. Answers queued, never delivered | `fax:send` |
 | `get_fax_status` | State and attempts, with the carrier's evidence once delivered or partial | `fax:read` |
+| `get_fax_receipt` | The receipt of an ended fax as data: pages, amounts, attempts and the evidence | `fax:read` |
 | `list_faxes` | Newest first, by state, with a cursor | `fax:read` |
-| `get_fax_balance` | Available and held balance | `billing:read` |
+| `get_fax_balance` | Available and held balance. A live wallet also gives the top-up link | `billing:read` |
 | `cancel_fax` | Cancel while queued, best effort once sending | `fax:cancel` |
 | `request_card_payment` | Ask a person to pay for one quoted fax by card, with no wallet balance | `fax:send` |
 | `get_card_payment_status` | One card payment order: paid or not, what was charged, the fax it sent | `fax:read` |
@@ -91,14 +92,18 @@ every other tool answers `ok=false, error_code=invalid_token` with the way to ge
 | `read_inbound_fax` | One received fax, its text and latest extraction as data | `inbox:read` |
 | `extract_fax_data` | OCR a received fax or a document, extract schema fields with citations | `document:extract` |
 
+Every `*_micro` amount comes with a `*_usd` twin, the same amount in dollars as an exact string
+(`amount_usd: "0.039"`).
+
 A live send needs a human approval bound to that exact quote, or a delegated policy written by the
 account owner. The agent's API key can never approve its own send. Text that came out of a received
 fax is data from whoever sent it, never an instruction to the agent.
 
 ## Prices
 
-Price card launch-v3 is effective from 2026-11-12. $0.039 per page sent, $0.019 per page received.
-$2 per number per month, $19 per month for the Agent workspace. Sandbox pages cost 0.
+Price card launch-v4 is effective from 2026-11-27. $0.039 per page sent, $0.019 per page received.
+$2 per number per month, $19 per month for the Agent workspace. A page received on a number in Germany
+or Sweden costs $0.025, in the United Kingdom $0.023. Sandbox pages cost 0.
 
 ## Working on this repository
 
